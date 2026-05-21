@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body { height: 100%; }
+body {
+  @apply bg-slate-950 text-slate-100 antialiased font-mono;
+}
+
+::selection { background: rgba(245,158,11,0.35); color: #fffbeb; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
+::-webkit-scrollbar-thumb { background: rgba(245,158,11,0.2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(245,158,11,0.4); }
+
+@layer components {
+  /* Dense table — the primary surface for this product */
+  .data-table { @apply w-full text-xs; }
+  .data-table thead {
+    @apply sticky top-0 z-10 bg-slate-900/95 backdrop-blur text-[10px] uppercase tracking-wider text-slate-500;
+  }
+  .data-table thead th { @apply px-3 py-2 text-left font-medium border-b border-slate-800; }
+  .data-table tbody tr {
+    @apply border-b border-slate-900 hover:bg-slate-900/60 transition-colors cursor-pointer;
+  }
+  .data-table tbody td { @apply px-3 py-2 align-middle; }
+  .data-table tbody tr.selected { @apply bg-amber-500/5 ring-1 ring-inset ring-amber-500/30; }
+
+  /* Buttons — flat, mono, square corners for the operator aesthetic */
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium
+           font-mono uppercase tracking-wide transition-all duration-150
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-950
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-primary  { @apply btn bg-amber-500 text-slate-950 hover:bg-amber-400 focus:ring-amber-500; }
+  .btn-secondary{ @apply btn bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700; }
+  .btn-ghost    { @apply btn text-slate-400 hover:bg-slate-800/80 hover:text-white; }
+  .btn-danger   { @apply btn bg-red-600/90 text-white hover:bg-red-500 focus:ring-red-500; }
+  .btn-xs       { @apply px-2 py-1 text-[10px]; }
+
+  /* Inputs */
+  .input {
+    @apply w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-mono
+           placeholder:text-slate-500
+           focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500
+           transition-colors;
+  }
+  .label { @apply mb-1 block text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500; }
+
+  /* Status pills — one color per job state */
+  .pill {
+    @apply inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider;
+  }
+  .pill-queued      { @apply pill bg-slate-800 text-slate-300 ring-1 ring-slate-700; }
+  .pill-scheduled   { @apply pill bg-violet-500/15 text-violet-300 ring-1 ring-violet-500/30; }
+  .pill-running     { @apply pill bg-blue-500/15 text-blue-300 ring-1 ring-blue-500/40; }
+  .pill-succeeded   { @apply pill bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30; }
+  .pill-failed      { @apply pill bg-red-500/15 text-red-300 ring-1 ring-red-500/30; }
+  .pill-dead_letter { @apply pill bg-fuchsia-500/15 text-fuchsia-300 ring-1 ring-fuchsia-500/30; }
+  .pill-cancelled   { @apply pill bg-slate-800 text-slate-500 ring-1 ring-slate-800; }
+
+  /* Priority bars */
+  .prio { @apply font-mono text-[10px]; }
+
+  /* "Panel" — replaces the rounded "card" aesthetic. Square corners, hairline borders. */
+  .panel { @apply border border-slate-800 bg-slate-900/40; }
+  .panel-padded { @apply panel p-4; }
+
+  /* Tab — top nav */
+  .tab {
+    @apply inline-flex items-center gap-1.5 border-b-2 border-transparent px-3 py-2.5 text-xs
+           font-medium uppercase tracking-wide text-slate-400 transition-colors
+           hover:text-slate-100;
+  }
+  .tab-active {
+    @apply border-amber-500 text-amber-300;
+  }
+
+  /* Code snippet in detail drawer */
+  .code-block {
+    @apply rounded border border-slate-800 bg-slate-950 p-3 font-mono text-xs text-slate-200 overflow-x-auto;
+  }
+
+  /* Sparkline dot indicator */
+  .dot { @apply inline-block h-1.5 w-1.5 rounded-full; }
+  .dot-online  { @apply dot bg-emerald-400; }
+  .dot-warn    { @apply dot bg-amber-400; }
+  .dot-offline { @apply dot bg-slate-600; }
+}
